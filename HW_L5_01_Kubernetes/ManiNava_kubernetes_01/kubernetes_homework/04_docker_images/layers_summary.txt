@@ -1,0 +1,17 @@
+1. How many layers are visible in `docker history nginx:alpine`?
+The captured history shows 14 image layers/entries (14 rows including the base
+filesystem and metadata/config layers). Each Dockerfile instruction that changes
+the filesystem produces a layer; metadata-only steps also appear as entries.
+
+2. Why are alpine images smaller?
+Alpine Linux uses musl libc and busybox instead of glibc/coreutils and ships a
+minimal userland, so the base filesystem is only a few MB. Fewer packages and no
+heavy defaults mean fewer and smaller layers compared to Debian/Ubuntu-based
+images.
+
+3. Difference between `docker pull` and `docker build`
+- `docker pull` downloads an already-built image (its layers/manifest) from a
+  registry to the local machine; it does not execute a Dockerfile.
+- `docker build` executes a Dockerfile against a build context, creating new
+  layers locally (and optionally tagging/pushing the result). Build produces an
+  image; pull fetches one.

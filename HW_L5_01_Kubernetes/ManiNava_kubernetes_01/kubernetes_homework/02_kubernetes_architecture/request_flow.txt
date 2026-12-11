@@ -1,0 +1,28 @@
+Flow: kubectl apply -f deployment.yaml -> Pod running on a Node
+(numbered, 7 steps)
+
+1. kubectl reads deployment.yaml, builds a Deployment object, and sends an HTTPS
+   request (POST/PATCH) to the API server.
+
+2. The API server authenticates and authorizes the request, runs admission
+   control and validation, then persists the Deployment object into etcd.
+
+3. The Deployment controller (in the controller-manager), watching the API
+   server, notices the new/updated Deployment and creates (or updates) a
+   ReplicaSet with the desired replica count.
+
+4. The ReplicaSet controller sees the ReplicaSet needs Pods and creates the
+   required Pod objects (stored via the API server in etcd). The new Pods have
+   no nodeName yet (Pending/unscheduled).
+
+5. The scheduler watches for unscheduled Pods, evaluates nodes (resources,
+   taints/tolerations, affinity), selects a suitable node, and binds each Pod
+   by writing the nodeName back through the API server.
+
+6. The kubelet on the chosen node, watching for Pods assigned to it, sees the
+   new PodSpec and instructs the container runtime (e.g. containerd via CRI) to
+   pull the image and create/start the Pod's containers.
+
+7. The containers start; kubelet runs liveness/readiness probes and reports Pod
+   status (Running/Ready) to the API server, which stores it in etcd. kube-proxy
+   updates rules so Services can route traffic to the new Pod IP.

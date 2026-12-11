@@ -1,0 +1,5 @@
+FROM python:3.11-alpine - sets the base image (a minimal Python 3.11 on Alpine) that all following layers build on.
+WORKDIR /app - creates /app if needed and sets it as the working directory for subsequent instructions and the running container.
+COPY app/server.py . - copies server.py from the build context into /app in the image as a new layer.
+EXPOSE 8000 - documents that the application listens on port 8000 (informational; publishing still requires -p at run time).
+CMD ["python", "server.py"] - defines the default command run when a container starts from this image (can be overridden at run time).

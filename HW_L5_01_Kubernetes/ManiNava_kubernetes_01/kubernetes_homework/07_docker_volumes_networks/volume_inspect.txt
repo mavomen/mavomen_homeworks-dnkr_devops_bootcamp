@@ -1,0 +1,11 @@
+[
+    {
+        "CreatedAt": "2026-12-11T16:37:45+03:30",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/lab-data/_data",
+        "Name": "lab-data",
+        "Options": null,
+        "Scope": "local"
+    }
+]

@@ -1,0 +1,5 @@
+Docker install: Docker version 29.9.2 (build a82e528901) installed and available.
+Service status: docker service is active (systemctl is-active docker -> active).
+Containers (docker ps -a at check time): 0 listed (no containers on this host at capture).
+Docker daemon responded to docker info (server running, storage driver overlayfs).
+Host ready for the lab sections (images pulled, containers run via lab scripts).

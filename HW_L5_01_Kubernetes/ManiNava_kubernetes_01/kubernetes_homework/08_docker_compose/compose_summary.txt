@@ -1,0 +1,16 @@
+1. What depends_on does
+depends_on declares a startup-order dependency: Compose starts the "api" service
+before starting "web". (In this basic form it waits for the container to be
+created/started, not for the application inside to be "ready" - readiness needs
+a healthcheck plus condition: service_healthy.)
+
+2. How web reaches api on the internal network
+docker compose creates a dedicated project network and connects both services to
+it. Docker's embedded DNS on that network resolves the service name "api" to the
+api container's IP, so web can reach it by name (as shown by `ping -c 2 api`).
+
+3. When docker compose is better than several docker run commands
+Compose is better when an app has multiple cooperating services: one declarative
+file defines images, ports, volumes, networks, env, and dependencies so the
+whole stack comes up/down reproducibly with a single command (`up`/`down`),
+instead of error-prone, long, order-sensitive docker run commands.

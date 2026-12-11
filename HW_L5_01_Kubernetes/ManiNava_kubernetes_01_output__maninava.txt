@@ -1,0 +1,123 @@
+$ find ManiNava_kubernetes_01/kubernetes_homework -maxdepth 2 -type d | sort
+ManiNava_kubernetes_01/kubernetes_homework
+ManiNava_kubernetes_01/kubernetes_homework/01_kubernetes_why
+ManiNava_kubernetes_01/kubernetes_homework/02_kubernetes_architecture
+ManiNava_kubernetes_01/kubernetes_homework/03_docker_concepts
+ManiNava_kubernetes_01/kubernetes_homework/04_docker_images
+ManiNava_kubernetes_01/kubernetes_homework/05_docker_containers
+ManiNava_kubernetes_01/kubernetes_homework/06_docker_dockerfile
+ManiNava_kubernetes_01/kubernetes_homework/06_docker_dockerfile/app
+ManiNava_kubernetes_01/kubernetes_homework/07_docker_volumes_networks
+ManiNava_kubernetes_01/kubernetes_homework/07_docker_volumes_networks/web
+ManiNava_kubernetes_01/kubernetes_homework/08_docker_compose
+ManiNava_kubernetes_01/kubernetes_homework/08_docker_compose/web
+(exit 0)
+
+$ bash -n kubernetes_homework/02_kubernetes_architecture/k8s_env_check.sh && echo SYNTAX_OK
+SYNTAX_OK
+(exit 0)
+
+$ sed -n '1,5p' kubernetes_homework/02_kubernetes_architecture/kubectl_version.txt
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+E1211 16:38:22.160511  741541 memcache.go:381] "Couldn't get current server API group list" err="Get \"http://localhost:8080/api?timeout=32s\": dial tcp [::1]:8080: connect: connection refused"
+E1211 16:38:22.160928  741541 memcache.go:381] "Couldn't get current server API group list" err="Get \"http://localhost:8080/api?timeout=32s\": dial tcp [::1]:8080: connect: connection refused"
+E1211 16:38:22.162467  741541 memcache.go:381] "Couldn't get current server API group list" err="Get \"http://localhost:8080/api?timeout=32s\": dial tcp [::1]:8080: connect: connection refused"
+(exit 0)
+
+$ sed -n '1,5p' kubernetes_homework/02_kubernetes_architecture/nodes.txt
+no cluster available
+(exit 0)
+
+$ sed -n '1,5p' kubernetes_homework/02_kubernetes_architecture/cluster_health.txt
+The connection to the server localhost:8080 was refused - did you specify the right host or port?
+(exit 0)
+
+$ sed -n '1,5p' kubernetes_homework/03_docker_concepts/docker_version.txt
+Docker version 29.9.2, build a82e528901
+Client:
+ Version:    29.9.2
+ Context:    default
+ Debug Mode: false
+(exit 0)
+
+$ cat kubernetes_homework/03_docker_concepts/docker_service.txt
+active
+(exit 0)
+
+$ cat kubernetes_homework/03_docker_concepts/status_summary.txt
+Docker install: Docker version 29.9.2 (build a82e528901) installed and available.
+Service status: docker service is active (systemctl is-active docker -> active).
+Containers (docker ps -a at check time): 0 listed (no containers on this host at capture).
+Docker daemon responded to docker info (server running, storage driver overlayfs).
+Host ready for the lab sections (images pulled, containers run via lab scripts).
+(exit 0)
+
+$ cat kubernetes_homework/04_docker_images/image_list.txt
+nginx:alpine                                       15306c4d7466        103MB         29.7MB        
+my-nginx:v1                                        15306c4d7466        103MB         29.7MB        
+nginx:alpine                                       15306c4d7466        103MB         29.7MB
+(exit 0)
+
+$ cat kubernetes_homework/04_docker_images/image_inspect.txt
+amd64 linux
+(exit 0)
+
+$ grep -cve '^$' kubernetes_homework/04_docker_images/image_history.txt
+15
+(exit 0)
+
+$ cat kubernetes_homework/05_docker_containers/container_ps.txt
+NAMES       STATUS                  PORTS
+lab-nginx   Up Less than a second   80/tcp
+(exit 0)
+
+$ cat kubernetes_homework/05_docker_containers/env_vars.txt
+APP_NAME=lab
+PORT=8080
+(exit 0)
+
+$ cat kubernetes_homework/05_docker_containers/curl_status.txt
+200
+80/tcp -> 0.0.0.0:9080
+80/tcp -> [::]:9080
+(exit 0)
+
+$ cat kubernetes_homework/05_docker_containers/exec_result.txt
+lab-test
+(exit 0)
+
+$ cat kubernetes_homework/06_docker_dockerfile/built_images.txt
+lab-python-server:1.0                              d66568662b50       84.1MB         20.5MB
+(exit 0)
+
+$ cat kubernetes_homework/06_docker_dockerfile/curl_app.txt
+Hello from custom image
+(exit 0)
+
+$ cat kubernetes_homework/07_docker_volumes_networks/volume_persist.txt
+persistent
+(exit 0)
+
+$ sed -n '1,8p' kubernetes_homework/07_docker_volumes_networks/bind_mount_curl.txt
+<h1>Bind mount test</h1>
+(exit 0)
+
+$ grep -E 'packets transmitted|0% packet loss' kubernetes_homework/07_docker_volumes_networks/ping_by_name.txt
+2 packets transmitted, 2 packets received, 0% packet loss
+(exit 0)
+
+$ cat kubernetes_homework/08_docker_compose/compose_ps.txt
+NAME                      IMAGE          COMMAND                  SERVICE   CREATED         STATUS         PORTS
+08_docker_compose-api-1   alpine         "sh -c 'while true; …"   api       5 seconds ago   Up 4 seconds   
+08_docker_compose-web-1   nginx:alpine   "/docker-entrypoint.…"   web       5 seconds ago   Up 4 seconds   0.0.0.0:8088->80/tcp, [::]:8088->80/tcp
+(exit 0)
+
+$ cat kubernetes_homework/08_docker_compose/compose_web.txt
+<!DOCTYPE html>
+<html><body><h1>Compose Lab</h1></body></html>
+(exit 0)
+
+$ grep -E 'packets transmitted|0% packet loss' kubernetes_homework/08_docker_compose/compose_ping.txt
+2 packets transmitted, 2 packets received, 0% packet loss
+(exit 0)

@@ -1,0 +1,13 @@
+1. Named volume vs bind mount
+- A named volume (lab-data) is managed by Docker and stored under Docker's data
+  directory. It is created/inspected/removed via docker volume commands, is
+  portable across containers, and is decoupled from any host path layout.
+- A bind mount maps a specific host path (./web) into the container. The host
+  controls the content (good for live-editing source/config), but it depends on
+  the host's filesystem structure and permissions.
+
+2. Why containers on a custom network can reach each other by name
+On a user-defined bridge network (lab-net) Docker runs embedded DNS. Each
+container's name is registered as a DNS record on that network, so lab-a can
+resolve and ping "lab-b" directly. The default bridge lacks this automatic
+per-container DNS name resolution.

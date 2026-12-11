@@ -1,0 +1,11 @@
+docker exec starts a NEW process inside an already-running container (e.g. a
+shell or a one-off command). It is independent of the main process: you can open
+many exec sessions, and exiting them does not stop the container.
+
+docker attach connects your terminal's stdin/stdout/stderr to the container's
+main (PID 1) process. You see its live output and your input goes to it. Detach
+carelessly (Ctrl-C sends SIGINT) can stop the main process and therefore stop
+the container; safe detach needs the configured detach keys (Ctrl-P Ctrl-Q).
+
+Use exec for inspection/debugging; use attach only when you intentionally want
+to interact with the main process.

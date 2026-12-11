@@ -1,0 +1,26 @@
+Environment: Arch Linux workstation (Docker 29.9.2 installed). kubectl client is
+installed locally (~/.local/bin/kubectl, v1.37.4) so `kubectl version --client`
+works (see kubectl_version.txt). No Kubernetes cluster is running on this
+machine: there is no kubeconfig context pointing to a live control plane, and
+neither minikube nor kind is installed. Because of that, `kubectl cluster-info`,
+`kubectl get nodes`, and `kubectl get --raw=/readyz` cannot reach an API server
+and their errors are captured in the output files.
+
+Steps to bring up a local cluster (either option works):
+
+Option A - minikube (single-node, easy to start):
+  1. Install: curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+     && install minikube-linux-amd64 ~/.local/bin/minikube
+  2. Start: minikube start --driver=docker
+  3. Verify: kubectl cluster-info && kubectl get nodes -o wide
+  4. Stop/clean: minikube stop ; minikube delete
+
+Option B - kind (Kubernetes IN Docker, good for multi-node):
+  1. Install: curl -Lo ~/.local/bin/kind https://kind.sigs.k8s.io/dl/latest/kind-linux-amd64
+     && chmod +x ~/.local/bin/kind
+  2. Create cluster: kind create cluster --name lab
+  3. Verify: kubectl cluster-info --context kind-lab && kubectl get nodes -o wide
+  4. Delete: kind delete cluster --name lab
+
+The theory/architecture sections (components.md, request_flow.txt) are
+independent of a running cluster and remain fully evaluable without one.

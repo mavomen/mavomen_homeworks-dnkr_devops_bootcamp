@@ -1,0 +1,56 @@
+[
+    {
+        "Name": "lab-net",
+        "Id": "5c3dd9a77328232d78e89ed810f3308963e074191b78b2790025d4dce64711f4",
+        "Created": "2026-12-11T16:37:48.891538045+03:30",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.19.0.0/16",
+                    "Gateway": "172.19.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "bf32b457d6ae8b8f31327b9b41ff028c9ae53e96bad2f121f2978f1121352710": {
+                "Name": "lab-a",
+                "EndpointID": "b63c032d9a58648b3440a99d1beef1e102006bc184a26afbc527e6c234b55e06",
+                "MacAddress": "6e:f3:e3:cd:bb:a4",
+                "IPv4Address": "172.19.0.2/16",
+                "IPv6Address": ""
+            },
+            "d1a5c7143aadd7028d6924a5fea3534fd3253e0f3b60a89bf5a02522560e50da": {
+                "Name": "lab-b",
+                "EndpointID": "6e0ba5094594cdc3f2ca7075930f63b5afb8e0a30018541121c50443ad21ee7e",
+                "MacAddress": "d2:75:f7:61:49:26",
+                "IPv4Address": "172.19.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.19.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]

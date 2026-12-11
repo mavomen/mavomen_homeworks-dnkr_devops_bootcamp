@@ -1,0 +1,46 @@
+# Commands history (key commands, in order)
+
+# prep
+mkdir -p ~/.local/bin
+ss -tln | grep -E ':(8000|8088|9080|9090) '
+docker info --format '{{.ServerVersion}}'
+
+# 02 - kubectl client install (no cluster)
+STABLE=$(curl -fsSL https://dl.k8s.io/release/stable.txt)
+curl -fsSLo /tmp/kubectl "https://dl.k8s.io/release/${STABLE}/bin/linux/amd64/kubectl"
+curl -fsSLo /tmp/kubectl.sha256 "https://dl.k8s.io/release/${STABLE}/bin/linux/amd64/kubectl.sha256"
+echo "$(cat /tmp/kubectl.sha256)  /tmp/kubectl" | sha256sum --check
+install -m 0755 /tmp/kubectl ~/.local/bin/kubectl
+~/.local/bin/kubectl version --client --output=yaml
+
+# 03 - docker concepts / install check
+cd kubernetes_homework/03_docker_concepts && bash docker_check.sh
+
+# 04 - images
+cd kubernetes_homework/04_docker_images && bash image_ops.sh
+
+# 05 - containers
+cd kubernetes_homework/05_docker_containers && bash container_basics.sh
+cd kubernetes_homework/05_docker_containers && bash port_and_exec.sh
+
+# 06 - dockerfile build/run
+cd kubernetes_homework/06_docker_dockerfile && bash build_and_run.sh
+
+# 07 - volumes and networks
+cd kubernetes_homework/07_docker_volumes_networks && bash volume_demo.sh
+cd kubernetes_homework/07_docker_volumes_networks && bash network_demo.sh
+
+# 08 - docker compose
+cd kubernetes_homework/08_docker_compose && bash compose_demo.sh
+
+# 02 - k8s env check (captures client version; cluster calls fail gracefully)
+export PATH="$HOME/.local/bin:$PATH"
+cd kubernetes_homework/02_kubernetes_architecture && bash k8s_env_check.sh
+
+# cleanup lab resources
+docker volume rm lab-data
+docker network rm lab-net
+docker rm -f lab-nginx lab-env lab-web lab-py lab-bind lab-a lab-b 2>/dev/null || true
+
+# structure
+cd ManiNava_kubernetes_01/kubernetes_homework && find . -type f | sort

@@ -1,0 +1,6 @@
+NETWORK ID     NAME                        DRIVER    SCOPE
+db3b99843e04   08_docker_compose_default   bridge    local
+d574e5eb9080   bridge                      bridge    local
+ed02c54f5260   host                        host      local
+5c3dd9a77328   lab-net                     bridge    local
+b158312d0729   none                        null      local
