@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lab-config
+  labels:
+    app: lab-config
+    team: maninava
+data:
+  app.properties: |
+    APP_NAME=lab
+    LOG_LEVEL=info
+    PORT=8080
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: lab-secret
+  labels:
+    app: lab-secret
+    team: maninava
+type: Opaque
+stringData:
+  DB_PASSWORD: changeme
+  API_TOKEN: supersecret

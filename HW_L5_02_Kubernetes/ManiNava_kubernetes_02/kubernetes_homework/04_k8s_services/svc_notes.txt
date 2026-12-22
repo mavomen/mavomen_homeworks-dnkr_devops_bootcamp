@@ -1,0 +1,28 @@
+04_k8s_services - ClusterIP and NodePort services
+==================================================
+
+A Service exposes a set of Pods as a network service with a stable IP and
+DNS name, enabling load balancing and service discovery.
+
+Manifest (service.yaml)
+-----------------------
+- lab-svc          : ClusterIP, cluster-internal IP reachable only inside the cluster
+- lab-svc-nodeport : NodePort, exposes on each Node's IP at a static port
+
+Key fields
+----------
+- spec.type          : ClusterIP / NodePort / LoadBalancer / ExternalName
+- spec.selector      : labels selecting the target Pods
+- spec.ports[].port  : Service port
+- spec.ports[].targetPort : container port to forward to
+
+Commands (svc_ops.sh)
+---------------------
+- kubectl apply -f service.yaml : create the Services
+- kubectl get svc               : list Services with ClusterIP/NodePort
+- kubectl describe svc lab-svc  : endpoints, port mappings, events
+- kubectl delete svc ...        : remove the Services
+
+Without a cluster
+-----------------
+All cluster-facing commands fail because there is no API server.

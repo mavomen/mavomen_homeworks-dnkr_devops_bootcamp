@@ -1,0 +1,79 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+4 0 obj << /Length 2034 >> stream
+BT
+/F1 12 Tf
+BT /F1 10 Tf 72 700 Td (DevOps Bootcamp - Kubernetes Practice 2) Tj ET
+BT /F1 10 Tf 72 686 Td (Homework HW_L5_02_Kubernetes) Tj ET
+BT /F1 10 Tf 72 672 Td (Submission: ManiNava_kubernetes_02) Tj ET
+BT /F1 10 Tf 72 658 Td (Total score: 40 points) Tj ET
+BT /F1 10 Tf 72 644 Td () Tj ET
+BT /F1 10 Tf 72 630 Td (This practice covers hands-on Kubernetes cluster operations.) Tj ET
+BT /F1 10 Tf 72 616 Td () Tj ET
+BT /F1 10 Tf 72 602 Td (Sections:) Tj ET
+BT /F1 10 Tf 72 588 Td (01 Cluster setup - kind/minikube, kubectl client, cluster health) Tj ET
+BT /F1 10 Tf 72 574 Td (02 Pods - kubectl run, pod manifests, lifecycle, logs) Tj ET
+BT /F1 10 Tf 72 560 Td (03 Deployments - rollout, scaling, replicas, revisions) Tj ET
+BT /F1 10 Tf 72 546 Td (04 Services - ClusterIP, NodePort, service discovery) Tj ET
+BT /F1 10 Tf 72 532 Td (05 ConfigMaps & Secrets - env vars, volume mounts) Tj ET
+BT /F1 10 Tf 72 518 Td (06 Debugging - kubectl describe, exec, port-forward, events) Tj ET
+BT /F1 10 Tf 72 504 Td () Tj ET
+BT /F1 10 Tf 72 490 Td (Submission rules:) Tj ET
+BT /F1 10 Tf 72 476 Td (1. Upload the assignment to your panel.) Tj ET
+BT /F1 10 Tf 72 462 Td (2. Name the exercise \(exercise name + first+last name\) in English.) Tj ET
+BT /F1 10 Tf 72 448 Td (3. Example: ManiNava_kubernetes_02) Tj ET
+BT /F1 10 Tf 72 434 Td (4. If you have questions, ask in the Telegram chat group.) Tj ET
+BT /F1 10 Tf 72 420 Td () Tj ET
+BT /F1 10 Tf 72 406 Td (Folder structure:) Tj ET
+BT /F1 10 Tf 72 392 Td (kubernetes_homework/) Tj ET
+BT /F1 10 Tf 72 378 Td (  01_k8s_cluster_setup/) Tj ET
+BT /F1 10 Tf 72 364 Td (  02_k8s_pods/) Tj ET
+BT /F1 10 Tf 72 350 Td (  03_k8s_deployments/) Tj ET
+BT /F1 10 Tf 72 336 Td (  04_k8s_services/) Tj ET
+BT /F1 10 Tf 72 322 Td (  05_k8s_config_secrets/) Tj ET
+BT /F1 10 Tf 72 308 Td (  06_k8s_debugging/) Tj ET
+BT /F1 10 Tf 72 294 Td () Tj ET
+BT /F1 10 Tf 72 280 Td (Prerequisites: Linux host, kubectl client, docker, sudo access.) Tj ET
+BT /F1 10 Tf 72 266 Td (Scripts must be executable: chmod +x *.sh) Tj ET
+endstream
+endobj
+5 0 obj << /Type /Page /Parent 2 0 R /Resources << /Font << /F1 3 0 R >> >> /MediaBox [0 0 612 792] /Contents 4 0 R >> endobj
+6 0 obj << /Length 1002 >> stream
+BT
+/F1 12 Tf
+BT /F1 10 Tf 72 700 Td (Grading breakdown \(40 points\)) Tj ET
+BT /F1 10 Tf 72 686 Td (01 Cluster setup - 5 points) Tj ET
+BT /F1 10 Tf 72 672 Td (02 Pods - 5 points) Tj ET
+BT /F1 10 Tf 72 658 Td (03 Deployments - 5 points) Tj ET
+BT /F1 10 Tf 72 644 Td (04 Services - 5 points) Tj ET
+BT /F1 10 Tf 72 630 Td (05 ConfigMaps & Secrets - 5 points) Tj ET
+BT /F1 10 Tf 72 616 Td (06 Debugging - 5 points) Tj ET
+BT /F1 10 Tf 72 602 Td () Tj ET
+BT /F1 10 Tf 72 588 Td (Delivery criteria:) Tj ET
+BT /F1 10 Tf 72 574 Td (20% folder and file naming compliance) Tj ET
+BT /F1 10 Tf 72 560 Td (50% correct execution and verifiable outputs) Tj ET
+BT /F1 10 Tf 72 546 Td (30% technical correctness of outputs) Tj ET
+BT /F1 10 Tf 72 532 Td (15% conceptual understanding) Tj ET
+BT /F1 10 Tf 72 518 Td (10% folder/file structure and delivery) Tj ET
+BT /F1 10 Tf 72 504 Td () Tj ET
+BT /F1 10 Tf 72 490 Td (Sources: Kubernetes Documentation, kubectl Cheat Sheet.) Tj ET
+BT /F1 10 Tf 72 476 Td (Good luck!) Tj ET
+endstream
+endobj
+7 0 obj << /Type /Page /Parent 2 0 R /Resources << /Font << /F1 3 0 R >> >> /MediaBox [0 0 612 792] /Contents 6 0 R >> endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000002277 00000 n 
+0000002403 00000 n 
+0000003457 00000 n 
+trailer << /Size 8 /Root 1 0 R >>
+startxref
+3583
+%%EOF

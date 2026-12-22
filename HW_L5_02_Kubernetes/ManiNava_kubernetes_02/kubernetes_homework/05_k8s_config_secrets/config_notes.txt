@@ -1,0 +1,31 @@
+05_k8s_config_secrets - ConfigMaps and Secrets
+================================================
+
+ConfigMaps decouple configuration from container images. Secrets hold
+sensitive data (passwords, tokens) base64-encoded at rest.
+
+Manifest (config.yaml)
+----------------------
+- lab-config : ConfigMap with key/value config (app.properties)
+- lab-secret : Opaque Secret with stringData fields (DB_PASSWORD, API_TOKEN)
+
+Usage patterns
+--------------
+- envFrom / env      : inject ConfigMap/Secret keys as container environment variables
+- volumeMount        : mount ConfigMap/Secret as files in a container
+
+Commands (config_ops.sh)
+------------------------
+- kubectl apply -f config.yaml      : create ConfigMap and Secret
+- kubectl get configmap -o yaml     : inspect ConfigMap data
+- kubectl get secret -o yaml        : inspect Secret (base64-encoded data)
+- kubectl delete configmap/secret   : remove the resources
+
+Security note
+-------------
+Secret data is base64-encoded, not encrypted. Enable encryption at rest and
+use RBAC to restrict Secret access in production.
+
+Without a cluster
+-----------------
+All cluster-facing commands fail because there is no API server.

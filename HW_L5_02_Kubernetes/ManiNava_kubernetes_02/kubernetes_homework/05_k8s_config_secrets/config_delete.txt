@@ -1,0 +1,1 @@
+configmap delete failed (no cluster)

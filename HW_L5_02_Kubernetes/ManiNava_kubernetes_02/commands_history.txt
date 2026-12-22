@@ -1,0 +1,6 @@
+cd ManiNava_kubernetes_02/kubernetes_homework/01_k8s_cluster_setup && bash cluster_check.sh
+cd ManiNava_kubernetes_02/kubernetes_homework/02_k8s_pods && bash pod_ops.sh
+cd ManiNava_kubernetes_02/kubernetes_homework/03_k8s_deployments && bash deploy_ops.sh
+cd ManiNava_kubernetes_02/kubernetes_homework/04_k8s_services && bash svc_ops.sh
+cd ManiNava_kubernetes_02/kubernetes_homework/05_k8s_config_secrets && bash config_ops.sh
+cd ManiNava_kubernetes_02/kubernetes_homework/06_k8s_debugging && bash debug_ops.sh

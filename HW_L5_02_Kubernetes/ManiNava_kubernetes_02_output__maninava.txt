@@ -1,0 +1,72 @@
+$ find ManiNava_kubernetes_02/kubernetes_homework -maxdepth 2 -type d | sort
+ManiNava_kubernetes_02/kubernetes_homework
+ManiNava_kubernetes_02/kubernetes_homework/01_k8s_cluster_setup
+ManiNava_kubernetes_02/kubernetes_homework/02_k8s_pods
+ManiNava_kubernetes_02/kubernetes_homework/03_k8s_deployments
+ManiNava_kubernetes_02/kubernetes_homework/04_k8s_services
+ManiNava_kubernetes_02/kubernetes_homework/05_k8s_config_secrets
+ManiNava_kubernetes_02/kubernetes_homework/06_k8s_debugging
+(exit 0)
+
+$ bash -n ManiNava_kubernetes_02/kubernetes_homework/01_k8s_cluster_setup/cluster_check.sh && echo SYNTAX_OK
+SYNTAX_OK
+$ bash -n ManiNava_kubernetes_02/kubernetes_homework/02_k8s_pods/pod_ops.sh && echo SYNTAX_OK
+SYNTAX_OK
+$ bash -n ManiNava_kubernetes_02/kubernetes_homework/03_k8s_deployments/deploy_ops.sh && echo SYNTAX_OK
+SYNTAX_OK
+$ bash -n ManiNava_kubernetes_02/kubernetes_homework/04_k8s_services/svc_ops.sh && echo SYNTAX_OK
+SYNTAX_OK
+$ bash -n ManiNava_kubernetes_02/kubernetes_homework/05_k8s_config_secrets/config_ops.sh && echo SYNTAX_OK
+SYNTAX_OK
+$ bash -n ManiNava_kubernetes_02/kubernetes_homework/06_k8s_debugging/debug_ops.sh && echo SYNTAX_OK
+SYNTAX_OK
+(exit 0)
+
+$ sed -n '1,5p' ManiNava_kubernetes_02/kubernetes_homework/01_k8s_cluster_setup/kubectl_version.txt
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+(exit 0)
+
+$ sed -n '1,3p' ManiNava_kubernetes_02/kubernetes_homework/01_k8s_cluster_setup/nodes.txt
+no nodes available (no cluster)
+(exit 0)
+
+$ sed -n '1,3p' ManiNava_kubernetes_02/kubernetes_homework/01_k8s_cluster_setup/readyz.txt
+readyz check failed (no cluster)
+(exit 0)
+
+$ cat ManiNava_kubernetes_02/kubernetes_homework/02_k8s_pods/pod_apply.txt
+apply failed (no cluster)
+(exit 0)
+
+$ cat ManiNava_kubernetes_02/kubernetes_homework/02_k8s_pods/pod_get.txt
+pod get failed (no cluster)
+(exit 0)
+
+$ cat ManiNava_kubernetes_02/kubernetes_homework/03_k8s_deployments/deploy_apply.txt
+apply failed (no cluster)
+(exit 0)
+
+$ cat ManiNava_kubernetes_02/kubernetes_homework/03_k8s_deployments/deploy_scale.txt
+scale failed (no cluster)
+(exit 0)
+
+$ cat ManiNava_kubernetes_02/kubernetes_homework/04_k8s_services/svc_get.txt
+service get failed (no cluster)
+(exit 0)
+
+$ cat ManiNava_kubernetes_02/kubernetes_homework/05_k8s_config_secrets/config_get.yaml
+configmap get failed (no cluster)
+(exit 0)
+
+$ cat ManiNava_kubernetes_02/kubernetes_homework/05_k8s_config_secrets/secret_get.yaml
+secret get failed (no cluster)
+(exit 0)
+
+$ cat ManiNava_kubernetes_02/kubernetes_homework/06_k8s_debugging/debug_events.txt
+events failed (no cluster)
+(exit 0)
+
+$ cat ManiNava_kubernetes_02/kubernetes_homework/06_k8s_debugging/debug_exec.txt
+exec failed (no cluster)
+(exit 0)

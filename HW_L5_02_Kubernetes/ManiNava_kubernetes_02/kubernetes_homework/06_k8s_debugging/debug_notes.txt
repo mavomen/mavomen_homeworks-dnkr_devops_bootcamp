@@ -1,0 +1,25 @@
+06_k8s_debugging - kubectl debugging
+=====================================
+
+Common debugging commands (debug_ops.sh)
+----------------------------------------
+- kubectl get events --sort-by=.lastTimestamp  : recent cluster events
+- kubectl get pod <name>                       : Pod status, restarts, node
+- kubectl describe pod <name>                  : conditions, events, root cause
+- kubectl logs pod <name>                      : container stdout/stderr
+- kubectl exec pod <name> -- <cmd>             : run a command inside a container
+- kubectl port-forward pod <name> 8080:80      : expose a local port to a Pod
+
+Typical debugging flow
+----------------------
+1. kubectl get pods        -> find a failing/pending Pod
+2. kubectl describe pod    -> inspect events and conditions
+3. kubectl logs            -> read application logs
+4. kubectl exec            -> shell into the container for deeper inspection
+5. kubectl port-forward    -> reach a Pod's port from localhost for testing
+
+Without a cluster
+-----------------
+All cluster-facing commands fail because there is no API server. The
+port-forward step starts a background process and kills it; with no cluster
+it reports connection-refused as expected.

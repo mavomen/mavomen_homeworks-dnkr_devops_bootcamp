@@ -1,0 +1,31 @@
+01_k8s_cluster_setup - local Kubernetes cluster setup
+======================================================
+
+This section verifies the kubectl client and documents how to bring up a
+local cluster for the remaining hands-on sections.
+
+kubectl client checks
+---------------------
+- kubectl version --client  : works without a cluster; confirms the client binary
+- kubectl cluster-info      : contacts the API server; fails without a cluster
+- kubectl get nodes         : lists cluster nodes; empty without a cluster
+- kubectl get --raw='/readyz': readiness endpoint for the control plane
+- kubectl get namespaces    : lists namespaces; unavailable without a cluster
+
+Bring up a local cluster
+------------------------
+kind (recommended, runs nodes in docker):
+  curl -Lo ./kind "https://kind.sigs.k8s.io/releases/v0.24.0/kind-linux-amd64"
+  chmod +x ./kind
+  sudo mv ./kind /usr/local/bin/kind
+  kind create cluster --name lab
+  kubectl cluster-info
+  kubectl get nodes
+  kubectl get --raw='/readyz'
+
+minikube:
+  minikube start
+  kubectl cluster-info
+  kubectl get nodes
+
+Tear down: kind delete cluster --name lab

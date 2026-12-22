@@ -1,0 +1,25 @@
+03_k8s_deployments - Deployment rollout, scale, revision
+=========================================================
+
+A Deployment manages ReplicaSets and provides declarative updates for Pods
+and ReplicaSets. It handles rollouts, rollbacks, and scaling.
+
+Manifest (deployment.yaml)
+--------------------------
+- spec.replicas        : desired number of Pod replicas
+- spec.selector.matchLabels : selects the Pods this Deployment manages
+- spec.template        : the Pod template used to create replicas
+
+Commands (deploy_ops.sh)
+------------------------
+- kubectl apply -f deployment.yaml    : create/update the Deployment
+- kubectl get deployment lab-deploy   : inspect Deployment status/replicas
+- kubectl rollout status              : wait until rollout completes
+- kubectl scale --replicas=3          : change desired replica count
+- kubectl rollout history             : list Deployment revisions
+- kubectl delete deployment           : remove the Deployment
+
+Without a cluster
+-----------------
+All cluster-facing commands fail because there is no API server.
+kubectl version --client still works (see section 01).
